@@ -4,7 +4,7 @@
 
 *Safe settings for Claude Code (unofficial)*
 
-By **[Professor HUMMER](https://dao.newxus.jp/dao/)**, proposer of [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards)
+By **[Professor HUMMER](https://dao.newxus.jp/dao/)** in Tokyo, Japan, proposer of [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards)
 
 **One settings file that makes Claude Code stop, or ask you first, before risky actions.**
 

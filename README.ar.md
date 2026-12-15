@@ -6,7 +6,7 @@
 
 *إعدادات آمنة لـ Claude Code (غير رسمية)*
 
-من إعداد **[Professor HUMMER](https://dao.newxus.jp/dao/)**، صاحب فكرة [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards)
+من إعداد **[Professor HUMMER](https://dao.newxus.jp/dao/)** من طوكيو، اليابان، صاحب فكرة [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards)
 
 **ملف إعدادات واحد يجعل Claude Code يمنع العمليات الخطرة أو يسألك قبل تنفيذها.**
 

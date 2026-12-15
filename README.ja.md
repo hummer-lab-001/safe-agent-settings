@@ -4,7 +4,7 @@
 
 *Claude Codeを安全に使い始めるための設定ひな形（非公式）*
 
-作った人：**[HUMMER／ハマー教授](https://dao.newxus.jp/dao/)**（[WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards) 提唱者）
+作った人：**[HUMMER／ハマー教授](https://dao.newxus.jp/dao/)**（日本・東京／[WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards) 提唱者）
 
 **危ない操作の前に、Claude Codeが止まる、または先に聞いてくれるようになる設定ファイルです。**
 

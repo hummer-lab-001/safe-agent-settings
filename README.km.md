@@ -4,7 +4,7 @@
 
 *ការកំណត់សុវត្ថិភាពសម្រាប់ Claude Code (ក្រៅផ្លូវការ)*
 
-បង្កើតដោយ **[Professor HUMMER](https://dao.newxus.jp/dao/)** អ្នកស្នើគំនិត [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards)
+បង្កើតដោយ **[Professor HUMMER](https://dao.newxus.jp/dao/)** នៅទីក្រុងតូក្យូ ប្រទេសជប៉ុន អ្នកស្នើគំនិត [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards)
 
 **ឯកសារកំណត់មួយ ដែលធ្វើឱ្យ Claude Code ឈប់ ឬសួរអ្នក មុនពេលធ្វើសកម្មភាពដែលមានហានិភ័យ។**
 
