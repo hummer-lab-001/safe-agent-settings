@@ -62,6 +62,8 @@
 
 ## អំពីគម្រោង
 
+<img src="docs/mirror-profile.km.jpg" width="720" alt="សាស្ត្រាចារ្យ HUMMER និង Mirror។ 1: NEWXUS DAO, 2: WebMCPT, 3: សុវត្ថិភាព AI">
+
 បង្កើតដោយ Professor HUMMER ស្ថាបនិក និងអ្នកបង្កើត [NEWXUS DAO](https://dao.newxus.jp/dao/) និងជាអ្នកស្នើគំនិត [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards)។ HUMMER បានចាប់ផ្តើមកម្មវិធីសាកល្បងសរសេរកម្មវិធីកុំព្យូទ័រសម្រាប់កុមារនៅទីក្រុងតូក្យូក្នុងឆ្នាំ 2021 បានបង្កើត DAO ក្នុងឆ្នាំ 2024 ហើយចាប់ពីពេលនោះមក បានរៀបចំ[កម្មវិធីអប់រំឥតគិតថ្លៃសម្រាប់កុមារ](https://dao.newxus.jp/dao/)។
 
 នេះជាគម្រោងក្រៅផ្លូវការ។ Anthropic មិនបានបង្កើត ពិនិត្យ ឬគាំទ្រវាទេ។ Claude និង Claude Code ជាពាណិជ្ជសញ្ញារបស់ Anthropic។

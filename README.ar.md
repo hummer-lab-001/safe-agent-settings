@@ -63,6 +63,8 @@
 
 ## عن المشروع
 
+<img src="docs/mirror-profile.ar.jpg" width="720" alt="البروفيسور HUMMER وMirror. التعليم المجاني أجمل متعة للكبار. 1: NEWXUS DAO، 2: WebMCPT، 3: استخدام AI بأمان">
+
 من إعداد Professor HUMMER، مؤسس ومبتكر [NEWXUS DAO](https://dao.newxus.jp/dao/) وصاحب فكرة [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards). بدأ HUMMER عام 2021 تنظيم تجارب برمجة للأطفال في طوكيو، وأسس NEWXUS DAO عام 2024، ويقدّم منذ ذلك الحين [برامج تعليمية مجانية للأطفال](https://dao.newxus.jp/dao/).
 
 هذا مشروع غير رسمي، لم تُعدّه Anthropic ولم تراجعه ولم توصِ به. Claude و Claude Code علامتان تجاريتان لشركة Anthropic.

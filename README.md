@@ -121,6 +121,8 @@ The full list is in [`tests/cases.json`](tests/cases.json).
 
 ## Who made this
 
+<img src="docs/mirror-profile.en.jpg" width="720" alt="Professor HUMMER and Mirror. Free education is the greatest play for adults. 1: NEWXUS DAO, creator. 2: WebMCPT, proposer. 3: Using AI safely, free settings and a course">
+
 **Professor HUMMER** is the creator of [NEWXUS DAO](https://dao.newxus.jp/dao/) and the proposer of WebMCPT, and is writing a series of Japanese books on working with AI. The idea behind the DAO is that *free education is the greatest play for adults*. HUMMER began running programming sessions for children in Tokyo in 2021, founded the DAO in 2024, and has held [free educational programs for children](https://dao.newxus.jp/dao/) since then. The guide on this page is Mirror, HUMMER's partner character.
 
 Three places to start:

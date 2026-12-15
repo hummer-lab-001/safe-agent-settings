@@ -75,6 +75,8 @@ python tests/verify.py --control   # 設定なしで同じ試験
 
 ## 作った人
 
+<img src="docs/mirror-profile.ja.jpg" width="720" alt="ハマー教授とミラーさん。無償教育は大人の最高の遊び。1 NEWXUS DAO 創造主、2 WebMCPT 提唱者、3 AIを安全に使う（無料の設定と講座）">
+
 **HUMMER／ハマー教授**。[NEWXUS DAO](https://dao.newxus.jp/dao/) の創造主、WebMCPTの提唱者で、AIの使い方の本のシリーズを執筆中です。DAOの考えは「無償教育は大人の最高の遊び」です。2021年に都内で子どものプログラミング体験を始め、2024年にDAOを創業し、同じ年から[無償の子ども教育プログラムの講習](https://dao.newxus.jp/dao/)を開いています。案内役はミラーさんです。
 
 入口は3つあります。

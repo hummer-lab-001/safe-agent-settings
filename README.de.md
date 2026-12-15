@@ -61,6 +61,8 @@ macOS: ein Durchlauf im Modus `default` auf einem [Mac von GitHub](.github/workf
 
 ## Über das Projekt
 
+<img src="docs/mirror-profile.de.jpg" width="720" alt="Professor HUMMER und Mirror. Kostenlose Bildung ist das größte Vergnügen für Erwachsene. 1: NEWXUS DAO, 2: WebMCPT, 3: KI sicher nutzen">
+
 Von Professor HUMMER, Gründer und Schöpfer der [NEWXUS DAO](https://dao.newxus.jp/dao/) und Initiator von [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards). HUMMER begann 2021 in Tokio mit Programmier-Schnupperkursen für Kinder, gründete 2024 die DAO und veranstaltet seitdem [kostenlose Bildungsprogramme für Kinder](https://dao.newxus.jp/dao/).
 
 Inoffizielles Projekt, von Anthropic weder erstellt noch geprüft oder empfohlen. Claude und Claude Code sind Marken von Anthropic.
