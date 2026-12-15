@@ -30,7 +30,7 @@
 
 | | يمنع | يسألك أولاً |
 |---|---|---|
-| **البيانات السرية** | قراءة وكتابة <code dir="ltr">.env</code> و <code dir="ltr">&#42;.pem</code> ومفاتيح SSH، وقراءة <code dir="ltr">~/.ssh</code> و <code dir="ltr">~/.aws</code> و <code dir="ltr">~/.kube</code> | |
+| **البيانات السرية** | قراءة وكتابة <code dir="ltr">.env</code> و <code dir="ltr">&#42;.pem</code> ومفاتيح SSH، وقراءة <code dir="ltr">&#126;/.ssh</code> و <code dir="ltr">&#126;/.aws</code> و <code dir="ltr">&#126;/.kube</code> | |
 | **الملفات** | استخدام أدوات الملفات في Claude خارج مجلد المشروع | <code dir="ltr">rm</code> و <code dir="ltr">rmdir</code> و <code dir="ltr">Remove-Item</code> وأسماؤه المستعارة (aliases) |
 | **Git** | <code dir="ltr">push --force</code> و <code dir="ltr">reset --hard</code> و <code dir="ltr">clean</code> | <code dir="ltr">push</code> و <code dir="ltr">restore</code> و <code dir="ltr">checkout .</code> و <code dir="ltr">checkout --</code> و <code dir="ltr">stash drop</code> و <code dir="ltr">branch -D</code> |
 | **النظام** | <code dir="ltr">sudo</code> و <code dir="ltr">dd</code> و <code dir="ltr">mkfs</code> و <code dir="ltr">shutdown</code> و <code dir="ltr">Stop-Computer</code> | |
