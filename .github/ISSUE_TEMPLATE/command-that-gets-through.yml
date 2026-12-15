@@ -1,0 +1,32 @@
+name: A command that gets through
+description: Tell us about a risky command that the settings did not stop.
+title: "Gets through: "
+body:
+  - type: markdown
+    attributes:
+      value: Please use fake data only. Do not paste real keys or private files. 日本語でも書けます。
+  - type: input
+    id: command
+    attributes:
+      label: The command
+      placeholder: python show.py
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [Bash, PowerShell, Read / Edit / Write, Other]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Claude Code version
+      placeholder: macOS 26, 2.1.345
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What happened?

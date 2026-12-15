@@ -1,0 +1,34 @@
+name: Replay the test calls
+
+# Runs tests/verify.py against the real Claude Code on macOS.
+# No login, API key or secret is used: a local stand-in takes the place of the API.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the tested version of Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.345
+      - name: With the settings
+        run: python3 tests/verify.py --json with-settings.json
+      - name: Without the settings
+        if: always()
+        run: python3 tests/verify.py --control --json without-settings.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-macos
+          path: "*-settings.json"

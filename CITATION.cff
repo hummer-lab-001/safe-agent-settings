@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you refer to this project, please cite it as below."
+title: "Safe Agent Settings"
+authors:
+  - name: "Professor HUMMER"
+    website: "https://dao.newxus.jp/dao/"
+repository-code: "https://github.com/hummer-lab-001/safe-agent-settings"
+license: MIT

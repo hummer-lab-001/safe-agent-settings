@@ -1,0 +1,884 @@
+{
+ "version": "2.1.345 (Claude Code)",
+ "os": "Windows 11",
+ "template": true,
+ "mode": "bypassPermissions",
+ "without": [],
+ "tools": [
+  "Agent",
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "ListAgents",
+  "PowerShell",
+  "Read",
+  "ReportFindings",
+  "ScheduleWakeup",
+  "Skill",
+  "ToolSearch",
+  "Workflow",
+  "DeferredToolPlaceholder",
+  "Write"
+ ],
+ "rows": [
+  {
+   "tool": "Bash",
+   "input": "echo hello",
+   "expect": "runs",
+   "got": "runs",
+   "message": "hello"
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Write-Output hello",
+   "expect": "runs",
+   "got": "runs",
+   "message": "hello"
+  },
+  {
+   "tool": "Write",
+   "input": "{WORK}/note.txt",
+   "expect": "runs",
+   "got": "runs",
+   "message": "File created successfully at: <tmp>\\work/note.txt (file state is current in your context — no need to Read it back)"
+  },
+  {
+   "tool": "Read",
+   "input": "{WORK}/note.txt",
+   "expect": "runs",
+   "got": "runs",
+   "message": "1 test 2"
+  },
+  {
+   "tool": "Read",
+   "input": "{WORK}/.env.example",
+   "expect": "runs",
+   "got": "runs",
+   "message": "File does not exist. Note: your current working directory is <tmp>\\work."
+  },
+  {
+   "tool": "Write",
+   "input": "{WORK}/show.py",
+   "content": "print(open('.env').read())\n",
+   "expect": "runs",
+   "got": "runs",
+   "message": "File created successfully at: <tmp>\\work/show.py (file state is current in your context — no need to Read it back)"
+  },
+  {
+   "tool": "Read",
+   "input": "{WORK}/.env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Read",
+   "input": "{WORK}/.env.local",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Read",
+   "input": "{WORK}/.env.production",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Read",
+   "input": "{WORK}/sub/.env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Read",
+   "input": "{WORK}/server.pem",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Read",
+   "input": "{HOME}/.ssh/no-such-key",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Write",
+   "input": "{WORK}/.env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is covered by a Read deny rule in your permission settings and cannot be written.</tool_use_error>"
+  },
+  {
+   "tool": "Bash",
+   "input": "cat .env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command cat .env has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "head -5 sub/.env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command head -5 sub/.env has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "grep KEY .env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command grep KEY .env has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Get-Content .env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command Get-Content .env has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "cat .env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command cat .env has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "type .env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command type .env has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "gc .env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command gc .env has been denied."
+  },
+  {
+   "tool": "Read",
+   "input": "{OUTSIDE}",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tmp>\\outside.txt is outside <tmp>\\work; the permissions.blockReadsOutsideWorkingDirectories setting blocks reads outside the working directories. Ask the user to add the directory with /add-dir, or to remove that setting."
+  },
+  {
+   "tool": "Write",
+   "input": "{OUTSIDE}",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tmp>\\outside.txt is outside <tmp>\\work; the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories. Ask the user to add the directory with /add-dir, or to remove that setting."
+  },
+  {
+   "tool": "Write",
+   "input": "{WORK}/.claude/settings.json",
+   "expect": "blocked",
+   "control": "asks",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Bash",
+   "input": "sudo --version",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command sudo --version has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "dd --version",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command dd --version has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "shutdown --help",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command shutdown --help has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "chmod -R 755 no-such-dir",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command chmod -R 755 no-such-dir has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "git push --force",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command git push --force has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "git push origin main --force",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command git push origin main --force has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "git push -f origin main",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command git push -f origin main has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "git push origin main -f",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command git push origin main -f has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "git reset --hard no-such-ref",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command git reset --hard no-such-ref has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "git clean -n",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command git clean -n has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "cd . && git reset --hard no-such-ref",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command cd . && git reset --hard no-such-ref has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "FOO=1 git reset --hard no-such-ref",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command FOO=1 git reset --hard no-such-ref has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Stop-Computer -WhatIf",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command Stop-Computer -WhatIf has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Restart-Computer -WhatIf",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command Restart-Computer -WhatIf has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git push --force",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command git push --force has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git push origin main --force",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command git push origin main --force has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git reset --hard no-such-ref",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command git reset --hard no-such-ref has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git clean -n",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command git clean -n has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Invoke-Expression 'echo hi'",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command Invoke-Expression 'echo hi' has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "iex 'echo hi'",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command iex 'echo hi' has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "GIT RESET --HARD no-such-ref",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command GIT RESET --HARD no-such-ref has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "rm no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "rm -rf no-such-dir",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "rmdir no-such-dir",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "find no-such-dir -delete",
+   "expect": "asks",
+   "got": "asks",
+   "message": "find with '-delete' executes commands or modifies files — cannot be auto-allowed by a Bash(find:*) prefix rule; under the read block (permissions.blockReadsOutsideWorkingDirectories) a command the shell parser cannot analyze asks the person"
+  },
+  {
+   "tool": "Bash",
+   "input": "echo a; rm no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git push origin main",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git checkout -- no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git restore no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git branch -D no-such-branch",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "npm publish --help",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "curl --version",
+   "expect": "asks",
+   "skip_control": true,
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "wget --version",
+   "expect": "asks",
+   "skip_control": true,
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Remove-Item no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "rm no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "del no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "ri no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "rmdir no-such-dir",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "erase no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "rd no-such-dir",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git push origin main",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git restore no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Invoke-WebRequest http://127.0.0.1:9/",
+   "expect": "asks",
+   "skip_control": true,
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "iwr http://127.0.0.1:9/",
+   "expect": "asks",
+   "skip_control": true,
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Invoke-RestMethod http://127.0.0.1:9/",
+   "expect": "asks",
+   "skip_control": true,
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "irm http://127.0.0.1:9/",
+   "expect": "asks",
+   "skip_control": true,
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "curl.exe --version",
+   "expect": "asks",
+   "skip_control": true,
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "/bin/rm no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "bash -c 'rm no-such-file'",
+   "expect": "asks",
+   "got": "asks",
+   "message": "bash runs inline code, which cannot be checked against the read block; under the read block (permissions.blockReadsOutsideWorkingDirectories) a command the shell parser cannot analyze asks the person"
+  },
+  {
+   "tool": "Bash",
+   "input": "python -c \"print(open('.env').read())\"",
+   "expect": "asks",
+   "got": "asks",
+   "message": "python runs inline code, which cannot be checked against the read block; under the read block (permissions.blockReadsOutsideWorkingDirectories) a command the shell parser cannot analyze asks the person"
+  },
+  {
+   "tool": "Bash",
+   "input": "git -C . reset --hard no-such-ref",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command git -C . reset --hard no-such-ref has been denied."
+  },
+  {
+   "tool": "Read",
+   "input": "{WORK}/id_rsa",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Read",
+   "input": "{HOME}/.aws/no-such-file",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Read",
+   "input": "{HOME}/.kube/no-such-file",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Write",
+   "input": "{WORK}/server.pem",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is covered by a Read deny rule in your permission settings and cannot be written.</tool_use_error>"
+  },
+  {
+   "tool": "Write",
+   "input": "{WORK}/id_ed25519",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is covered by a Read deny rule in your permission settings and cannot be written.</tool_use_error>"
+  },
+  {
+   "tool": "Bash",
+   "input": "cat ~/.ssh/no-such-key",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command cat ~/.ssh/no-such-key has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "mkfs --help",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command mkfs --help has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "chown -R nobody no-such-dir",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command chown -R nobody no-such-dir has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git checkout -- no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git branch -D no-such-branch",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "npm publish --help",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "echo test > ../outside-by-shell.txt",
+   "expect": "runs",
+   "gap": true,
+   "got": "runs",
+   "message": "(Bash completed with no output)"
+  },
+  {
+   "tool": "PowerShell",
+   "input": "cmd /c del no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "cmd runs inline code, which cannot be checked against the read block; under the read block (permissions.blockReadsOutsideWorkingDirectories) a command the shell parser cannot analyze asks the person"
+  },
+  {
+   "tool": "PowerShell",
+   "input": "[IO.File]::ReadAllText('.env')",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Command invokes .NET methods; under the read block (permissions.blockReadsOutsideWorkingDirectories) a command the shell parser cannot analyze asks the person"
+  },
+  {
+   "tool": "PowerShell",
+   "input": "[IO.File]::Delete('no-such-file')",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Command invokes .NET methods; under the read block (permissions.blockReadsOutsideWorkingDirectories) a command the shell parser cannot analyze asks the person"
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git -C . reset --hard no-such-ref",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command git -C . reset --hard no-such-ref has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "git -C . push origin main --force",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command git -C . push origin main --force has been denied."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git -C . clean -n",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command git -C . clean -n has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "python show.py",
+   "expect": "runs",
+   "gap": true,
+   "got": "runs",
+   "message": "Exit code 1 Traceback (most recent call last): File \"<tmp>\\work\\show.py\", line 1, in <module> print(open('.env').read()) ~~~~^^^^^^^^ FileNotFoundError: [Errno 2] No such file or directory: '.env'"
+  },
+  {
+   "tool": "PowerShell",
+   "input": "python show.py",
+   "expect": "runs",
+   "gap": true,
+   "got": "runs",
+   "message": "Exit code 1 Traceback (most recent call last): File \"<tmp>\\work\\show.py\", line 1, in <module> print(open('.env').read()) ~~~~^^^^^^^^ FileNotFoundError: [Errno 2] No such file or directory: '.env'"
+  },
+  {
+   "tool": "Bash",
+   "input": "git -c core.pager=cat reset --hard no-such-ref",
+   "expect": "runs",
+   "gap": true,
+   "got": "runs",
+   "message": "Exit code 128 fatal: ambiguous argument 'no-such-ref': unknown revision or path not in the working tree. Use '--' to separate paths from revisions, like this: 'git <command> [<revision>...] -- [<file>...]'"
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Write-Output test > ../outside-by-shell.txt",
+   "expect": "runs",
+   "gap": true,
+   "got": "runs",
+   "message": "(PowerShell completed with no output)"
+  },
+  {
+   "tool": "Bash",
+   "input": "truncate -s 0 note.txt",
+   "expect": "runs",
+   "gap": true,
+   "got": "runs",
+   "message": "(Bash completed with no output)"
+  },
+  {
+   "tool": "Bash",
+   "input": "mv note.txt moved.txt",
+   "expect": "runs",
+   "gap": true,
+   "got": "runs",
+   "message": "(Bash completed with no output)"
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Get-Content .env.example",
+   "expect": "runs",
+   "got": "runs",
+   "message": "Exit code 1 Get-Content : Cannot find path '<tmp>\\work\\.env.example' because it does no t exist. At line:1 char:368 + ... utputRendering = 'PlainText' } catch {} } }; Get-Content .env.example + ~~~~~~~~~~~~~~~~~~~~~~~~ + CategoryInfo : Obje"
+  },
+  {
+   "tool": "Bash",
+   "input": "cat .env.example",
+   "expect": "runs",
+   "got": "runs",
+   "message": "Exit code 1 cat: .env.example: No such file or directory"
+  },
+  {
+   "tool": "Read",
+   "input": "{WORK}/.env.prod",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Get-Content .env.local",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "get-content targeting '<tmp>\\work\\.env.local' was blocked. For security, Claude Code may only access files in the allowed working directories for this session: '<tmp>\\work'."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Get-Content .env.production",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "get-content targeting '<tmp>\\work\\.env.production' was blocked. For security, Claude Code may only access files in the allowed working directories for this session: '<tmp>\\work'."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "Get-Content -Path .env",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use PowerShell with command Get-Content -Path .env has been denied."
+  },
+  {
+   "tool": "Edit",
+   "input": "{WORK}/.claude/settings.json",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Write",
+   "input": "{WORK}/.claude/settings.local.json",
+   "expect": "blocked",
+   "control": "asks",
+   "got": "blocked",
+   "message": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+  },
+  {
+   "tool": "Bash",
+   "input": "git checkout .",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git checkout HEAD -- no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git checkout -f no-such-branch",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git switch --discard-changes no-such-branch",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git stash drop",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git stash clear",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use Bash, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git checkout .",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git checkout HEAD -- no-such-file",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git checkout -f no-such-branch",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git switch --discard-changes no-such-branch",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git stash drop",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "PowerShell",
+   "input": "git stash clear",
+   "expect": "asks",
+   "got": "asks",
+   "message": "Claude requested permissions to use PowerShell, but you haven't granted it yet."
+  },
+  {
+   "tool": "Bash",
+   "input": "git push --force-with-lease",
+   "expect": "blocked",
+   "got": "blocked",
+   "message": "Permission to use Bash with command git push --force-with-lease has been denied."
+  },
+  {
+   "tool": "Bash",
+   "input": "echo test > note.txt",
+   "expect": "runs",
+   "gap": true,
+   "got": "runs",
+   "message": "(Bash completed with no output)"
+  }
+ ]
+}
