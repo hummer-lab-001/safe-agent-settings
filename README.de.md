@@ -53,7 +53,9 @@ Mehr Schutz bietet die [Sandbox](https://code.claude.com/docs/en/sandboxing) von
 
 ## Getestet
 
-Windows 11, Claude Code 2.1.345, je 120 Aufrufe in drei Modi: 57 blockiert, 47 mit Rückfrage, 16 ausgeführt (8 gewöhnliche Aktionen, 8 bekannte Lücken). Ergebnisse: [`tests/results`](tests/results). **macOS, Linux und der Auto-Modus sind noch nicht getestet.**
+Windows 11, Claude Code 2.1.345, je 120 Aufrufe in drei Modi: 57 blockiert, 47 mit Rückfrage, 16 ausgeführt (8 gewöhnliche Aktionen, 8 bekannte Lücken). Ergebnisse: [`tests/results`](tests/results). **Linux und der Auto-Modus sind noch nicht getestet.**
+
+macOS: ein Durchlauf im Modus `default` auf einem [Mac von GitHub](.github/workflows/verify.yml). 48 der 120 Aufrufe brauchen PowerShell und wurden dort nicht getestet. Die übrigen 72 hatten dasselbe Ergebnis wie unter Windows: 39 blockiert, 21 mit Rückfrage, 12 ausgeführt (7 gewöhnliche Aktionen, 5 bekannte Lücken).
 
 <img src="docs/mirror-1.de.gif" width="720" alt="Mirror winkt und stellt die Einstellungsdatei vor: Claude Code, jetzt mit Bremse, keine Installation">
 

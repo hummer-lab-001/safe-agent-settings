@@ -24,7 +24,7 @@ The settings need no installation. The test needs no login and uses no tokens.
 
 You need **Claude Code 2.1.314 or later** (`claude --version`). Older versions ignore the rule that blocks writing outside your project. The file affects only the project you put it in.
 
-**Tested on:** Claude Code 2.1.345, Windows 11. **Not tested yet:** macOS, Linux and Auto mode.
+**Tested on:** Claude Code 2.1.345, on Windows 11 (the numbers above) and on macOS ([72 of the 120 calls](#run-the-test-yourself)). **Not tested yet:** Linux and Auto mode.
 
 <img src="docs/mirror-1.en.gif" width="720" alt="Mirror waves and introduces the settings file">
 
@@ -106,7 +106,9 @@ python tests/verify.py --control   # the same calls without the settings
 python tests/verify.py --without blockReadsOutsideWorkingDirectories   # without that one line
 ```
 
-Results were the same when we started Claude Code in `default`, `acceptEdits` and `bypassPermissions` mode (`--mode`); the settings switch the last one off. On a busy computer, the PowerShell check can time out. Claude Code then asks instead of running the command, and the script shows that call as `FAIL ... asks`. **We have not run the test on macOS or Linux yet**, and Auto mode is also untested. 48 of the 120 calls need the PowerShell tool. Where it is missing, the script reports them as not tested.
+Results were the same when we started Claude Code in `default`, `acceptEdits` and `bypassPermissions` mode (`--mode`); the settings switch the last one off. On a busy computer, the PowerShell check can time out. Claude Code then asks instead of running the command, and the script shows that call as `FAIL ... asks`. **We have not run the test on Linux yet**, and Auto mode is also untested.
+
+48 of the 120 calls need the PowerShell tool. Where it is missing, the script reports them as not tested. That is what happened on macOS, where we ran the test once in `default` mode on a [GitHub-hosted Mac](.github/workflows/verify.yml). All 72 remaining calls gave the same result as on Windows: 39 blocked, 21 asked first and 12 ran (7 ordinary calls and 5 known gaps). Without the settings, 61 risky calls ran.
 
 The full list is in [`tests/cases.json`](tests/cases.json).
 

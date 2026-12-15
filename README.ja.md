@@ -24,7 +24,7 @@
 
 **Claude Code 2.1.314以降**が必要です（`claude --version` で確かめられます）。効くのは、置いたプロジェクトの中だけです。
 
-**試した環境：** Windows 11、Claude Code 2.1.345。**まだの物：** macOS、Linux、Autoモード。
+**試した環境：** Claude Code 2.1.345。Windows 11（上の数字）と、macOS（120件のうち72件）。**まだの物：** Linux、Autoモード。
 
 <img src="docs/mirror-1.ja.gif" width="720" alt="ミラーさんのあいさつ。ファイル1つでClaude Codeにブレーキを付けます">
 
@@ -62,7 +62,9 @@
 
 Windows 11とClaude Code 2.1.345で、3つのモードそれぞれ120件を試しました。57件が止まり、47件が先に聞き、16件が動きました（普通の操作8件と、分かっている穴8件）。設定がないと、危ない操作が103件動きました。
 
-`"blockReadsOutsideWorkingDirectories": true` の1行だけを抜くと、`bash -c` や `python -c` などの回り道が5つ、そのまま動きました。プロジェクトの外のファイルも読めてしまいました。設定を短くする時も、この行は残してください。ただし、この1行だけで使う試験はしていません。結果は [`tests/results`](tests/results) にあります。**macOSとLinux、Autoモードではまだ試していません。**
+`"blockReadsOutsideWorkingDirectories": true` の1行だけを抜くと、`bash -c` や `python -c` などの回り道が5つ、そのまま動きました。プロジェクトの外のファイルも読めてしまいました。設定を短くする時も、この行は残してください。ただし、この1行だけで使う試験はしていません。結果は [`tests/results`](tests/results) にあります。**LinuxとAutoモードではまだ試していません。**
+
+macOSでは、[GitHubのMac](.github/workflows/verify.yml)で、`default` モードを1回試しました。120件のうち48件はPowerShell用なので、Macでは試せていません。残りの72件は、全部Windowsと同じ結果でした。39件が止まり、21件が先に聞き、12件が動きました（普通の操作7件と、分かっている穴5件）。設定がないと、危ない操作が61件動きました。
 
 ご自分で試すには、Python 3とClaude Codeを用意して、このフォルダで次の命令を動かします。どの操作も、通り抜けても害のない物です。
 
