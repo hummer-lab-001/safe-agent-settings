@@ -129,7 +129,7 @@ Three places to start:
 
 1. **Use it safely:** this settings file, and the free course that explains it, [Safe AI Coding Agents](https://github.com/hummer-lab-001/safe-ai-coding-agents)
 2. **Know what to trust:** [WebMCPT](https://github.com/hummer-lab-001/webmcpt-trust-standards), an open concept for deciding which connections an AI should trust
-3. **Begin from zero:** a [step-by-step setup guide](https://book.newxus.jp/kit/) for people new to Claude (in Japanese)
+3. **Begin from zero:** a [step-by-step setup guide](https://book.newxus.jp/kit/en) for people new to Claude (also [in Japanese](https://book.newxus.jp/kit/))
 
 This is an unofficial project. It is not made, reviewed or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
 
